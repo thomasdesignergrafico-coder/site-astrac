@@ -109,3 +109,63 @@ if (videoPreview && /^https?:$/.test(window.location.protocol)) {
     player.focus();
   });
 }
+
+const galleryLightbox = document.querySelector('#gallery-lightbox');
+const galleryTriggers = Array.from(document.querySelectorAll('.gallery-trigger'));
+
+if (galleryLightbox && galleryTriggers.length) {
+  const galleryImage = galleryLightbox.querySelector('.gallery-lightbox-image');
+  const galleryCaption = galleryLightbox.querySelector('.gallery-lightbox-caption');
+  const galleryCount = galleryLightbox.querySelector('.gallery-lightbox-count');
+  const galleryClose = galleryLightbox.querySelector('.gallery-lightbox-close');
+  const galleryPrevious = galleryLightbox.querySelector('.gallery-lightbox-prev');
+  const galleryNext = galleryLightbox.querySelector('.gallery-lightbox-next');
+  let galleryIndex = 0;
+  let galleryPreviousFocus = null;
+
+  const updateGallery = () => {
+    const image = galleryTriggers[galleryIndex].querySelector('img');
+    galleryImage.src = image.src;
+    galleryImage.alt = image.alt;
+    galleryCaption.textContent = image.alt;
+    galleryCount.textContent = `${galleryIndex + 1} / ${galleryTriggers.length}`;
+  };
+
+  const openGallery = (index) => {
+    galleryIndex = (index + galleryTriggers.length) % galleryTriggers.length;
+    galleryPreviousFocus = document.activeElement;
+    updateGallery();
+    galleryLightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+    galleryClose.focus();
+  };
+
+  const closeGallery = () => {
+    galleryLightbox.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    galleryPreviousFocus?.focus();
+  };
+
+  galleryTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => openGallery(Number(trigger.dataset.galleryIndex)));
+  });
+  galleryClose.addEventListener('click', closeGallery);
+  galleryPrevious.addEventListener('click', () => {
+    galleryIndex = (galleryIndex - 1 + galleryTriggers.length) % galleryTriggers.length;
+    updateGallery();
+  });
+  galleryNext.addEventListener('click', () => {
+    galleryIndex = (galleryIndex + 1) % galleryTriggers.length;
+    updateGallery();
+  });
+  galleryLightbox.addEventListener('click', (event) => {
+    if (event.target === galleryLightbox) closeGallery();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (galleryLightbox.hidden) return;
+    if (event.key === 'Escape') closeGallery();
+    if (event.key === 'ArrowLeft') galleryPrevious.click();
+    if (event.key === 'ArrowRight') galleryNext.click();
+  });
+}
+

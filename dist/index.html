@@ -26,8 +26,8 @@
         <nav class="nav" id="nav-principal" aria-label="Navegação principal">
           <a href="#historia">A associação</a>
           <a href="#atuacao">Nossa atuação</a>
-          <a href="#galeria">Galeria</a>
           <a href="#transparencia">Transparência</a>
+          <a href="#galeria">Galeria</a>
           <a href="https://www.youtube.com/@AssociaçãoAstrac" target="_blank" rel="noreferrer">YouTube <span class="external-mark" aria-hidden="true">↗</span></a>
           <a class="nav-cta" href="#contato">Fale com a ASTRAC <span aria-hidden="true">↗</span></a>
         </nav>
@@ -116,22 +116,6 @@
         </div>
       </section>
 
-      <section class="gallery section-pad" id="galeria" aria-labelledby="gallery-title">
-        <div class="page-shell">
-          <h2 id="gallery-title">Galeria de <i>Três Conquistas</i></h2>
-          <ul class="gallery-photos" role="list">
-            <li><a href="./assets/registros-01.jpg" target="_blank" rel="noopener"><img src="./assets/registros-01.jpg" alt="Grupo reunido em torno de uma mesa" loading="lazy" decoding="async" /></a></li>
-            <li><a href="./assets/registros-02.jpg" target="_blank" rel="noopener"><img src="./assets/registros-02.jpg" alt="Participantes posam lado a lado para uma foto" loading="lazy" decoding="async" /></a></li>
-            <li><a href="./assets/registros-03.jpg" target="_blank" rel="noopener"><img src="./assets/registros-03.jpg" alt="Participantes posam em um evento" loading="lazy" decoding="async" /></a></li>
-            <li><a href="./assets/sede-astrac.jpg" target="_blank" rel="noopener"><img src="./assets/sede-astrac.jpg" alt="Sede da Associação ASTRAC" loading="lazy" decoding="async" /></a></li>
-            <li><a href="./assets/registros-04.jpg" target="_blank" rel="noopener"><img src="./assets/registros-04.jpg" alt="Grupo da comunidade reunido em um salão" loading="lazy" decoding="async" /></a></li>
-            <li><a href="./assets/sede-astrac-02.jpg" target="_blank" rel="noopener"><img src="./assets/sede-astrac-02.jpg" alt="Fachada da sede da Associação ASTRAC" loading="lazy" decoding="async" /></a></li>
-            <li><a href="./assets/registros-05.jpg" target="_blank" rel="noopener"><img src="./assets/registros-05.jpg" alt="Canteiros de cultivo em Três Conquistas" loading="lazy" decoding="async" /></a></li>
-            <li><a href="./assets/registros-06.jpg" target="_blank" rel="noopener"><img src="./assets/registros-06.jpg" alt="Mulheres reunidas à mesa com documentos" loading="lazy" decoding="async" /></a></li>
-          </ul>
-        </div>
-      </section>
-
       <section class="field-note" aria-label="Uma associação com raízes no campo">
         <video class="field-video" src="./assets/0_Woman_Farmer_1920x1080.mp4" poster="./assets/woman-farmer-poster.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
         <div class="field-copy page-shell reveal">
@@ -201,6 +185,41 @@
         </div>
       </section>
 
+      <section class="gallery section-pad" id="galeria" aria-labelledby="gallery-title">
+        <div class="page-shell">
+          <h2 id="gallery-title">Galeria de <i>Três Conquistas</i></h2>
+          <ul class="gallery-photos" role="list">
+            <li><button class="gallery-trigger" type="button" data-gallery-index="0"><img src="./assets/registros-01.jpg" alt="Grupo reunido em torno de uma mesa" loading="lazy" decoding="async" /></button></li>
+            <li><button class="gallery-trigger" type="button" data-gallery-index="1"><img src="./assets/registros-02.jpg" alt="Participantes posam lado a lado para uma foto" loading="lazy" decoding="async" /></button></li>
+            <li><button class="gallery-trigger" type="button" data-gallery-index="2"><img src="./assets/registros-03.jpg" alt="Participantes posam em um evento" loading="lazy" decoding="async" /></button></li>
+            <li><button class="gallery-trigger" type="button" data-gallery-index="3"><img src="./assets/sede-astrac.jpg" alt="Sede da Associação ASTRAC" loading="lazy" decoding="async" /></button></li>
+            <li><button class="gallery-trigger" type="button" data-gallery-index="4"><img src="./assets/registros-04.jpg" alt="Grupo da comunidade reunido em um salão" loading="lazy" decoding="async" /></button></li>
+            <li><button class="gallery-trigger" type="button" data-gallery-index="5"><img src="./assets/sede-astrac-02.jpg" alt="Fachada da sede da Associação ASTRAC" loading="lazy" decoding="async" /></button></li>
+            <li><button class="gallery-trigger" type="button" data-gallery-index="6"><img src="./assets/registros-05.jpg" alt="Canteiros de cultivo em Três Conquistas" loading="lazy" decoding="async" /></button></li>
+            <li><button class="gallery-trigger" type="button" data-gallery-index="7"><img src="./assets/registros-06.jpg" alt="Mulheres reunidas à mesa com documentos" loading="lazy" decoding="async" /></button></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="gallery-lightbox" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-title">
+        <div class="gallery-lightbox-panel">
+          <div class="gallery-lightbox-head">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Galeria ASTRAC</p>
+            <button class="gallery-control gallery-lightbox-close" type="button" aria-label="Fechar galeria">Fechar <span aria-hidden="true">×</span></button>
+          </div>
+          <h2 class="sr-only" id="gallery-lightbox-title">Visualização da galeria</h2>
+          <figure class="gallery-lightbox-figure">
+            <img class="gallery-lightbox-image" src="" alt="" />
+            <figcaption class="gallery-lightbox-caption"></figcaption>
+          </figure>
+          <div class="gallery-lightbox-actions">
+            <button class="gallery-control gallery-lightbox-prev" type="button"><span aria-hidden="true">←</span> Anterior</button>
+            <span class="gallery-lightbox-count" aria-live="polite"></span>
+            <button class="gallery-control gallery-lightbox-next" type="button">Próxima <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
       <section class="contact section-pad" id="contato" aria-labelledby="contact-title">
         <div class="page-shell contact-grid">
           <div class="contact-copy reveal">
@@ -255,3 +274,4 @@
     </footer>
   </body>
 </html>
+
